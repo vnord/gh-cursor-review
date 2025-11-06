@@ -1,0 +1,12 @@
+{
+  "name": "import-pr-review",
+  "params": [{ "name": "args", "type": "string" }],
+  "prompt": "I received the following code review comment and would like to address it. Please review the PR review content that was just output to the terminal, summarize the feedback, and propose fixes.",
+  "actions": [
+    {
+      "type": "runShellCommand",
+      "command": "node ~/.cursor/scripts/fetch_pr_review_gh.js \"{{args}}\""
+    },
+    { "type": "focusAgent" }
+  ]
+}
